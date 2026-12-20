@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle Ridge, order online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Kettle Ridge, order online</h1>
+    <p class="demo">Demo store. No real orders, no payment.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="products-h">
+      <h2 id="products-h">Products</h2>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <section aria-labelledby="cart-h" class="panel">
+      <h2 id="cart-h">Your cart</h2>
+      <ul id="cart" class="cart"></ul>
+      <p id="cart-empty" class="muted">Your cart is empty.</p>
+    </section>
+
+    <section aria-labelledby="promo-h" class="panel">
+      <h2 id="promo-h">Promo code</h2>
+      <div class="promo-row">
+        <label for="promo-code">Code</label>
+        <input id="promo-code" type="text" autocomplete="off">
+        <button type="button" id="apply-promo" class="btn">Apply</button>
+      </div>
+      <p class="hint">WINTER10: 10% off, once per order</p>
+      <p id="promo-msg" class="msg" role="status"></p>
+    </section>
+
+    <form id="checkout" class="panel" novalidate>
+      <h2>Delivery</h2>
+      <div class="fields">
+        <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+        <div class="field wide"><label for="street">Street</label><input id="street" type="text" autocomplete="street-address"></div>
+        <div class="field"><label for="city">City</label><input id="city" type="text"></div>
+        <div class="field small"><label for="state">State</label><input id="state" type="text"></div>
+        <div class="field small"><label for="zip">ZIP</label><input id="zip" type="text" inputmode="numeric"></div>
+      </div>
+
+      <h2>Summary</h2>
+      <dl class="summary">
+        <dt>Subtotal</dt><dd id="subtotal">$0.00</dd>
+        <dt>Discount</dt><dd id="discount">$0.00</dd>
+        <dt>Shipping</dt><dd id="shipping">$0.00</dd>
+        <dt class="total">Total</dt><dd id="total" class="total">$0.00</dd>
+      </dl>
+      <p class="hint">Shipping $9.95, free on orders over $150.</p>
+      <p id="order-msg" class="msg" role="status"></p>
+      <button type="submit" id="place-order" class="btn primary">Place order</button>
+    </form>
+  </main>
+
+  <div class="banner" id="banner">Free shipping on orders over $150</div>
+  <script src="app.js"></script>
+</body>
+</html>
