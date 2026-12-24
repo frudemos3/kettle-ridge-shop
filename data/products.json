@@ -1,6 +1,6 @@
 [
   { "sku": "EMBER-2", "name": "Ember 2 backpacking stove", "price": 129.00, "stock": 0, "restockDate": "Dec 19", "image": "img/ember-2.svg" },
-  { "sku": "L3", "name": "Lakeshore 3 tent", "price": 389.00, "stock": 14, "restockDate": null, "image": "img/lakeshore-3.svg" },
+  { "sku": "L3", "name": "Lakeshore 3 tent", "price": 389.00, "stock": 14, "restockDate": null, "image": "img/lakeshore3.svg" },
   { "sku": "PORT-45", "name": "Portage 45 pack", "price": 219.00, "stock": 22, "restockDate": null, "image": "img/portage-45.svg" },
   { "sku": "NS-20F", "name": "Northstar 20F bag", "price": 279.00, "stock": 9, "restockDate": null, "image": "img/northstar-20f.svg" }
 ]

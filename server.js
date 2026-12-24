@@ -47,7 +47,6 @@ function checkOrder(body) {
   if (!items.length) return 'Your cart is empty.';
   for (const item of items) {
     if (!PRODUCTS.find((p) => p.sku === item.sku)) return 'Unknown product.';
-    if (!Number.isInteger(item.qty) || item.qty < 1 || item.qty > MAX_QTY) return 'Quantity must be 1 to 10 per item.';
   }
   return null;
 }

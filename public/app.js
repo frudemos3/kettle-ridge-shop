@@ -1,12 +1,11 @@
 // Kettle Ridge, order online: the page logic.
-const FREE_SHIPPING_OVER = 150;
+const FREE_SHIPPING_OVER = 250;
 const SHIPPING = 9.95;
 const MAX_QTY = 10;
 
 let products = [];
 const cart = [];           // [{ sku, qty }]
 const promo = { code: null, percent: 0 };
-let submitting = false;
 
 const $ = (sel) => document.querySelector(sel);
 const money = (n) => (n < 0 ? '-$' : '$') + Math.abs(n).toFixed(2);
@@ -49,7 +48,7 @@ function removeLine(index) {
 
 function setQty(line, value) {
   const q = parseInt(value, 10);
-  line.qty = Math.min(MAX_QTY, Math.max(1, isNaN(q) ? 1 : q));
+  if (!isNaN(q)) line.qty = q;
   render();
 }
 
@@ -64,14 +63,14 @@ function renderCart() {
   const list = $('#cart');
   list.innerHTML = '';
   $('#cart-empty').hidden = cart.length > 0;
-  for (let i = 0; i < cart.length; i++) {
+  for (var i = 0; i < cart.length; i++) {
     const line = cart[i];
     const p = product(line.sku);
     const li = document.createElement('li');
     li.className = 'line';
     li.dataset.sku = p.sku;
     li.innerHTML = `
-      <div><div class="name">${p.name}</div><div class="delivery">${p.stock > 0 ? 'Ships tomorrow' : 'Back-ordered, ships ' + p.restockDate}</div></div>
+      <div><div class="name">${p.name}</div><div class="delivery">${p.stock >= 0 ? 'Ships tomorrow' : 'Back-ordered, ships ' + p.restockDate}</div></div>
       <div class="qty-box">
         <button type="button" class="btn small minus" aria-label="One less ${p.name}">-</button>
         <input class="qty" type="text" inputmode="numeric" value="${line.qty}" aria-label="Quantity of ${p.name}">
@@ -109,8 +108,7 @@ async function applyPromo() {
   const res = await r.json();
   if (!r.ok) { msg.textContent = res.error; msg.className = 'msg bad'; return; }
   promo.code = code;
-  promo.percent = res.percent;
-  $('#apply-promo').disabled = true;
+  promo.percent += res.percent;
   msg.textContent = code + ' applied: ' + res.percent + '% off.';
   msg.className = 'msg good';
   renderSummary();
@@ -126,13 +124,8 @@ async function placeOrder() {
   const c = customer();
   if (!cart.length) { msg.textContent = 'Your cart is empty.'; msg.className = 'msg bad'; return; }
   if (!c.name || !c.email || !c.street) { msg.textContent = 'Please fill in your name, email and street.'; msg.className = 'msg bad'; return; }
-  if (submitting) return;
-  submitting = true;
-  const btn = $('#place-order');
-  btn.disabled = true;
-  btn.textContent = 'Placing order...';
   msg.textContent = '';
-  try {
+  {
     const r = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -149,10 +142,6 @@ async function placeOrder() {
     $('#promo-code').value = '';
     $('#promo-msg').textContent = '';
     render();
-  } finally {
-    submitting = false;
-    btn.disabled = false;
-    btn.textContent = 'Place order';
   }
 }
 
